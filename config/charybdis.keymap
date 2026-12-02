@@ -37,17 +37,19 @@
 
 // Physical trackball (on the right/central half).
 &charybdis_listener {
-    // Same 2x pointer scaling as the emulated &mmv listener.
-    input-processors = <&zip_xy_scaler 2 1>;
+    // Halve the 400 CPI sensor to an effective 200, matching the old
+    // CONFIG_PMW3610_CPI=400 + CONFIG_PMW3610_CPI_DIVIDOR=2 feel.
+    input-processors = <&zip_xy_scaler 1 2>;
 
     // Layer 1 makes the trackball a scroll wheel, replacing the old
-    // trackball-bindings = <&tsl>. Divisor 10 matches tsl scale_factor 10;
+    // trackball-bindings = <&tsl>. Divisor 20 = old tsl scale_factor 10 on
+    // the old 200 effective CPI;
     // the mapper sends Y to the wheel and X to the horizontal wheel. Y is
     // inverted so rolling the ball down scrolls down, without touching the
     // pointer direction used on the other layers.
     scroller {
         layers = <1>;
-        input-processors = <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>, <&zip_xy_scaler 1 10>, <&zip_xy_to_scroll_mapper>;
+        input-processors = <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>, <&zip_xy_scaler 1 20>, <&zip_xy_to_scroll_mapper>;
     };
 };
 
