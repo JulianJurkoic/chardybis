@@ -37,9 +37,9 @@
 
 // Physical trackball (on the right/central half).
 &charybdis_listener {
-    // Halve the 400 CPI sensor to an effective 200, matching the old
-    // CONFIG_PMW3610_CPI=400 + CONFIG_PMW3610_CPI_DIVIDOR=2 feel.
-    input-processors = <&zip_xy_scaler 1 2>;
+    // Pass the 400 CPI sensor through unscaled. The old 200 effective CPI
+    // felt too slow on the new firmware.
+    input-processors = <&zip_xy_scaler 1 1>;
 
     // Layer 1 makes the trackball a scroll wheel, replacing the old
     // trackball-bindings = <&tsl>. Divisor 20 = old tsl scale_factor 10 on
